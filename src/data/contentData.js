@@ -24,14 +24,14 @@ export const unitsData = [
 
     // Video Animasi Edukasi Pilihan
     videoAnimation: {
-      youtubeId: "FZGugFqdr60",
-      title: "Video Animasi: Arsitektur Von Neumann & Cara Kerja CPU",
-      subtitle: "Visualisasi Interaktif: ALU, Unit Kendali (CU), Register, dan RAM",
-      channel: "CrashCourse Computer Science",
-      duration: "11 Menit",
-      badge: "Animasi Edukasi Pilihan (Sub Indo)",
-      summary: "Video animasi ini memperlihatkan secara gamblang bagaimana ALU, Unit Kendali (CU), dan Memori Utama (RAM) berkolaborasi memproses data biner dalam arsitektur Von Neumann.",
-      tips: "Perhatikan bagian saat Control Unit memandu jalannya instruksi dan bagaimana data disimpan di memori utama!"
+      youtubeId: "KBmoqwVt4Qg",
+      title: "Video Animasi: Arsitektur Von Neumann & Komponen Komputer",
+      subtitle: "Visualisasi Struktur: CPU (ALU & CU), Memori Utama, I/O, dan Sistem Bus",
+      channel: "Craig 'n' Dave (Computer Science Series)",
+      duration: "7 Menit",
+      badge: "Arsitektur Von Neumann Terstruktur (Sub Indo)",
+      summary: "Video pembelajaran terstruktur yang mengupas tuntas arsitektur Von Neumann: konsep Stored-Program (1945), peranan CPU (ALU & Unit Kendali), Memori Utama (RAM), perangkat I/O, serta fungsi 3 jalur Bus data.",
+      tips: "Perhatikan diagram balok saat menjelaskan bagaimana instruksi dan data disimpan bersama di memori utama!"
     },
 
     // Tahap 2: Materi & Diagram
@@ -372,14 +372,14 @@ export const unitsData = [
 
     // Video Animasi Edukasi Pilihan
     videoAnimation: {
-      youtubeId: "zltgXvg6r3k",
-      title: "Video Animasi: Siklus Instruksi CPU (Fetch – Decode – Execute)",
-      subtitle: "Simulasi Langkah demi Langkah Eksekusi Instruksi Komputer",
+      youtubeId: "FZGugFqdr60",
+      title: "Video Animasi: Siklus Mesin CPU (Fetch – Decode – Execute)",
+      subtitle: "Simulasi Langkah demi Langkah: Program Counter, IR, Control Unit & ALU",
       channel: "CrashCourse Computer Science",
-      duration: "10 Menit",
-      badge: "Animasi Simulasi Langkah CPU (Sub Indo)",
-      summary: "Saksikan animasi detail bagaimana Program Counter (PC) menunjuk memori, kode di-Fetch, di-Decode oleh Unit Kendali, dan di-Execute oleh ALU secara berulang miliaran kali per detik.",
-      tips: "Amati bagaimana urutan Ambil (Fetch) -> Terjemahkan (Decode) -> Jalankan (Execute) tidak pernah tertukar!"
+      duration: "11 Menit",
+      badge: "Simulasi Siklus FDE Lengkap (Sub Indo)",
+      summary: "Animasi visual terbaik yang membedah tuntas jalannya Siklus Instruksi CPU: bagaimana Program Counter (PC) menunjuk memori, kode di-Fetch ke Instruction Register, di-Decode oleh Unit Kendali, lalu dieksekusi secara nyata oleh ALU.",
+      tips: "Perhatikan bagian saat CPU mengeksekusi instruksi program mini secara berurutan: Ambil (Fetch) -> Terjemahkan (Decode) -> Jalankan (Execute)!"
     },
 
     segments: [
