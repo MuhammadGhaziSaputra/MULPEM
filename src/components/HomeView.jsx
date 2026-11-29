@@ -73,7 +73,7 @@ export default function HomeView({
   const levelProgressPercent = Math.min(100, Math.round((overall.totalPoints / nextLevelGoal) * 100));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 animate-in fade-in duration-200">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       {/* Hero Header dengan Pop-up Trigger untuk TP dan Petunjuk */}
       <HeroHeader
         onStartLearning={() => onOpenUnit(1)}
@@ -84,7 +84,7 @@ export default function HomeView({
       {/* Grid 2 Kolom: Kiri Statistik Belajar Siswa, Kanan Kata Penyemangat & Inspirasi */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Kolom Kiri: Dashboard Statistik Penggunaan & Skor Siswa (7 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border-[2.5px] border-slate-900 p-6 sm:p-7 shadow-[6px_6px_0px_0px_#0F172A] flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border-2 sm:border-[2.5px] border-slate-900 p-4 sm:p-7 shadow-[4px_4px_0px_0px_#0F172A] sm:shadow-[6px_6px_0px_0px_#0F172A] flex flex-col justify-between">
           <div>
             {/* Header Statistik + Profil Siswa */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-900/15">
@@ -125,56 +125,56 @@ export default function HomeView({
             </div>
 
             {/* 4 Kotak Metrik Statistik */}
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="mt-4 sm:mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
               {/* Metrik 1: Total Poin */}
-              <div className="p-4 rounded-2xl bg-yellow-200 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A]">
-                <span className="text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-yellow-200 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] sm:shadow-[3px_3px_0px_0px_#0F172A]">
+                <span className="text-[9px] sm:text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
                   TOTAL POIN
                 </span>
-                <div className="text-2xl font-heading font-extrabold text-slate-900 mt-1">
+                <div className="text-xl sm:text-2xl font-heading font-extrabold text-slate-900 mt-0.5 sm:mt-1">
                   ⚡ {overall.totalPoints}
                 </div>
-                <span className="text-[10px] font-bold text-slate-800">
+                <span className="text-[9px] sm:text-[10px] font-bold text-slate-800">
                   Target: {nextLevelGoal} Pts
                 </span>
               </div>
 
               {/* Metrik 2: Rata-Rata Skor Kuis */}
-              <div className="p-4 rounded-2xl bg-sky-200 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A]">
-                <span className="text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-sky-200 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] sm:shadow-[3px_3px_0px_0px_#0F172A]">
+                <span className="text-[9px] sm:text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
                   RATA-RATA SKOR
                 </span>
-                <div className="text-2xl font-heading font-extrabold text-slate-900 mt-1">
+                <div className="text-xl sm:text-2xl font-heading font-extrabold text-slate-900 mt-0.5 sm:mt-1">
                   {averageScore}
                   <span className="text-xs font-bold text-slate-700">/100</span>
                 </div>
-                <span className="text-[10px] font-extrabold text-slate-900">
+                <span className="text-[9px] sm:text-[10px] font-extrabold text-slate-900 block truncate">
                   {averageScore >= 75 ? '✓ Tercapai (≥75)' : 'Target TP: ≥75'}
                 </span>
               </div>
 
               {/* Metrik 3: Aktivitas Selesai */}
-              <div className="p-4 rounded-2xl bg-emerald-200 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A]">
-                <span className="text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-emerald-200 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] sm:shadow-[3px_3px_0px_0px_#0F172A]">
+                <span className="text-[9px] sm:text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
                   AKTIVITAS
                 </span>
-                <div className="text-2xl font-heading font-extrabold text-slate-900 mt-1">
+                <div className="text-xl sm:text-2xl font-heading font-extrabold text-slate-900 mt-0.5 sm:mt-1">
                   {totalActivitiesCompleted}
                 </div>
-                <span className="text-[10px] font-bold text-slate-800">
+                <span className="text-[9px] sm:text-[10px] font-bold text-slate-800 block truncate">
                   Latihan & Eksplorasi
                 </span>
               </div>
 
               {/* Metrik 4: Unit Tuntas */}
-              <div className="p-4 rounded-2xl bg-rose-200 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A]">
-                <span className="text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
+              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-rose-200 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] sm:shadow-[3px_3px_0px_0px_#0F172A]">
+                <span className="text-[9px] sm:text-[10px] font-extrabold text-slate-900 uppercase tracking-wider block">
                   UNIT TUNTAS
                 </span>
-                <div className="text-2xl font-heading font-extrabold text-slate-900 mt-1">
+                <div className="text-xl sm:text-2xl font-heading font-extrabold text-slate-900 mt-0.5 sm:mt-1">
                   {completedCount} <span className="text-xs font-bold text-slate-700">/ 3</span>
                 </div>
-                <span className="text-[10px] font-bold text-slate-900">
+                <span className="text-[9px] sm:text-[10px] font-bold text-slate-900 block truncate">
                   {completedCount === 3 ? '🎉 Selesai Semua' : 'Sedang Berjalan'}
                 </span>
               </div>
@@ -208,7 +208,7 @@ export default function HomeView({
         </div>
 
         {/* Kolom Kanan: Kata-Kata Penyemangat & Inspirasi Belajar (5 cols) */}
-        <div className="lg:col-span-5 bg-yellow-300 text-slate-900 rounded-3xl p-6 sm:p-7 border-[2.5px] border-slate-900 shadow-[6px_6px_0px_0px_#0F172A] flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-yellow-300 text-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-7 border-2 sm:border-[2.5px] border-slate-900 shadow-[4px_4px_0px_0px_#0F172A] sm:shadow-[6px_6px_0px_0px_#0F172A] flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
             {/* Header Penyemangat */}
             <div className="flex items-center justify-between gap-2 mb-4">
@@ -227,15 +227,15 @@ export default function HomeView({
             </div>
 
             {/* Judul & Pesan Penyemangat */}
-            <h4 className="text-xl font-heading font-extrabold text-slate-900 leading-snug">
+            <h4 className="text-lg sm:text-xl font-heading font-extrabold text-slate-900 leading-snug">
               {motivationTitle}
             </h4>
-            <p className="mt-3 text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold">
+            <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold">
               {motivationMessage}
             </p>
 
             {/* Kutipan Inspiratif Tokoh Komputer */}
-            <div className="mt-5 p-4 rounded-2xl bg-white border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0F172A]">
+            <div className="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A] sm:shadow-[4px_4px_0px_0px_#0F172A]">
               <div className="text-[11px] font-extrabold text-primary-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Kutipan Inspirasi Komputasi</span>

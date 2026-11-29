@@ -92,17 +92,17 @@ export default function StudentWelcomeModal({
   return (
     <div
       onClick={handleAttemptClose}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/65 animate-in fade-in duration-300"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 animate-in fade-in duration-300"
     >
       <div
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="welcome-modal-title"
-        className="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_#0F172A] animate-in zoom-in-95 duration-200"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto border-2 sm:border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#0F172A] sm:shadow-[8px_8px_0px_0px_#0F172A] animate-in zoom-in-95 duration-200"
       >
         {/* Header Visual Banner Neo-Brutalist */}
-        <div className="p-6 sm:p-7 bg-primary-600 text-white border-b-[3px] border-slate-900 relative overflow-hidden">
+        <div className="p-4 sm:p-7 bg-primary-600 text-white border-b-2 sm:border-b-[3px] border-slate-900 relative overflow-hidden">
           <button
             type="button"
             onClick={handleAttemptClose}
@@ -134,7 +134,7 @@ export default function StudentWelcomeModal({
         </div>
 
         {/* Form Isi / Ubah Identitas Siswa + Opsi Portal Guru */}
-        <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-7 space-y-4 sm:space-y-5">
           <p className="text-xs text-slate-700 leading-relaxed font-medium">
             {isEditMode ? (
               <>

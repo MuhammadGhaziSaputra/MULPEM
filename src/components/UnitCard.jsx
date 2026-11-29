@@ -14,7 +14,7 @@ export default function UnitCard({ unit, unitState, onOpenUnit }) {
       : 'bg-emerald-300 text-slate-900';
 
   return (
-    <div className="p-6 sm:p-7 rounded-2xl border-2 border-slate-900 bg-white shadow-[5px_5px_0px_0px_#0F172A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_#0F172A] transition-all duration-150 flex flex-col justify-between relative overflow-hidden group">
+    <div className="p-4 sm:p-7 rounded-2xl border-2 border-slate-900 bg-white shadow-[4px_4px_0px_0px_#0F172A] sm:shadow-[5px_5px_0px_0px_#0F172A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_#0F172A] transition-all duration-150 flex flex-col justify-between relative overflow-hidden group">
       {/* Top Banner Status */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-3.5">

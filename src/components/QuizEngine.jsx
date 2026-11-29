@@ -275,7 +275,7 @@ export default function QuizEngine({ quizList, unitCode, minScore, onFinishQuiz 
   const progressPercent = Math.round(((currentIdx + 1) / activeQuizList.length) * 100);
 
   return (
-    <div className="neo-card p-5 sm:p-7">
+    <div className="neo-card p-4 sm:p-7">
       {/* Quiz Header Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-900/15">
         <div>
@@ -298,7 +298,7 @@ export default function QuizEngine({ quizList, unitCode, minScore, onFinishQuiz 
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-extrabold px-3 py-1 bg-yellow-200 text-slate-900 border-2 border-slate-900 rounded-full">
             Target TP: Min. {minScore}
           </span>
@@ -559,7 +559,7 @@ export default function QuizEngine({ quizList, unitCode, minScore, onFinishQuiz 
           <div className="mt-4 flex justify-end">
             <button
               onClick={handleNextQuestion}
-              className="neo-btn px-5 py-2 bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-xs sm:text-sm rounded-xl flex items-center gap-2 cursor-pointer"
+              className="neo-btn w-full sm:w-auto px-5 py-2.5 sm:py-2 bg-yellow-300 hover:bg-yellow-200 text-slate-900 font-extrabold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{currentIdx < activeQuizList.length - 1 ? 'Soal Berikutnya' : 'Lihat Hasil Akhir'}</span>
               <ArrowRight className="w-4 h-4" />

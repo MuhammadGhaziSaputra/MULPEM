@@ -44,8 +44,8 @@ export default function PetunjukPenggunaanModal({ isOpen, onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_#0F172A] p-6 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2 sm:border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#0F172A] sm:shadow-[8px_8px_0px_0px_#0F172A] p-4 sm:p-8">
         <div className="flex items-center justify-between pb-4 border-b-2 border-slate-900/15">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-yellow-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] text-slate-900 flex items-center justify-center">

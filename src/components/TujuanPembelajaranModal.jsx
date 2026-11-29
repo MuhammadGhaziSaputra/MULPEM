@@ -39,8 +39,8 @@ export default function TujuanPembelajaranModal({ isOpen, onClose, onPlayUnit })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_#0F172A] p-6 sm:p-8 flex flex-col justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border-2 sm:border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#0F172A] sm:shadow-[8px_8px_0px_0px_#0F172A] p-4 sm:p-8 flex flex-col justify-between">
         {/* Header Modal */}
         <div>
           <div className="flex items-center justify-between pb-4 border-b-2 border-slate-900/15">

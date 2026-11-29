@@ -233,9 +233,9 @@ export default function UnitView({ unit, state, onBackHome }) {
   const highestUnlockedStep = getHighestUnlockedStep();
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 animate-in fade-in duration-300">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 animate-in fade-in duration-300">
       {/* Top Banner Navigation Bar (2 Baris Terpisah agar Judul & 6 Step Rapi Tanpa Bertabrakan) */}
-      <div className="flex flex-col gap-3.5 pb-4 border-b-2 border-slate-900/15">
+      <div className="flex flex-col gap-3 pb-4 border-b-2 border-slate-900/15">
         {/* Baris 1: Tombol Kembali + Judul Unit + Indikator Bagian */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3 min-w-0">
@@ -255,7 +255,7 @@ export default function UnitView({ unit, state, onBackHome }) {
                   {unit.estTime}
                 </span>
               </div>
-              <h2 className="font-heading font-extrabold text-slate-900 text-lg sm:text-2xl mt-1 leading-snug">
+              <h2 className="font-heading font-extrabold text-slate-900 text-base sm:text-2xl mt-1 leading-snug">
                 {unit.title}
               </h2>
             </div>
@@ -267,7 +267,7 @@ export default function UnitView({ unit, state, onBackHome }) {
         </div>
 
         {/* Baris 2: 6 Steps Pill Navigation dengan Indikator Tuntas / Terkunci */}
-        <div className="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar py-1.5 px-0.5">
+        <div className="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar py-1.5 px-0.5 touch-pan-x">
           {steps.map((st) => {
             const isActive = currentStep === st.num;
             const isCompleted = stepDoneMap[st.num];
@@ -397,7 +397,7 @@ export default function UnitView({ unit, state, onBackHome }) {
                     href={`https://www.youtube.com/watch?v=${unit.videoAnimation.youtubeId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="neo-btn-sm px-3.5 py-1.5 rounded-xl text-xs bg-white hover:bg-yellow-200 text-slate-900 flex items-center gap-1.5 shrink-0 self-end sm:self-center cursor-pointer"
+                    className="neo-btn-sm px-3.5 py-1.5 rounded-xl text-xs bg-white hover:bg-yellow-200 text-slate-900 flex items-center justify-center gap-1.5 shrink-0 w-full sm:w-auto cursor-pointer"
                     title="Buka video di tab YouTube baru"
                   >
                     <span>Buka di YouTube</span>
@@ -488,76 +488,105 @@ export default function UnitView({ unit, state, onBackHome }) {
 
                 {/* Tabel Analogi Dapur Restoran jika ada */}
                 {activeSegment.tableAnalogy && (
-                  <div className="mt-6 overflow-x-auto rounded-2xl border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0F172A]">
-                    <table className="min-w-full divide-y-2 divide-slate-900 text-xs sm:text-sm text-left">
-                      <thead className="bg-slate-900 text-white font-heading">
-                        <tr>
-                          <th className="px-4 py-3 font-extrabold">Peran di Restoran</th>
-                          <th className="px-4 py-3 font-extrabold">Bagian Komputer</th>
-                          <th className="px-4 py-3 font-extrabold">Fungsi Nyata</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y-2 divide-slate-900/15 bg-white">
-                        {activeSegment.tableAnalogy.map((row, i) => (
-                          <tr key={i} className="hover:bg-yellow-50">
-                            <td className="px-4 py-3 font-bold text-slate-900">{row.role}</td>
-                            <td className="px-4 py-3 font-extrabold text-primary-700">{row.part}</td>
-                            <td className="px-4 py-3 text-slate-700 font-medium">{row.desc}</td>
+                  <div className="mt-6">
+                    <div className="text-[11px] font-bold text-slate-500 mb-1.5 flex items-center gap-1.5 sm:hidden">
+                      <span>↔️</span>
+                      <span>Geser tabel ke samping untuk melihat detail</span>
+                    </div>
+                    <div className="overflow-x-auto rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0F172A] sm:shadow-[4px_4px_0px_0px_#0F172A]">
+                      <table className="min-w-full divide-y-2 divide-slate-900 text-xs sm:text-sm text-left">
+                        <thead className="bg-slate-900 text-white font-heading">
+                          <tr>
+                            <th className="px-4 py-3 font-extrabold">Peran di Restoran</th>
+                            <th className="px-4 py-3 font-extrabold">Bagian Komputer</th>
+                            <th className="px-4 py-3 font-extrabold">Fungsi Nyata</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y-2 divide-slate-900/15 bg-white">
+                          {activeSegment.tableAnalogy.map((row, i) => (
+                            <tr key={i} className="hover:bg-yellow-50">
+                              <td className="px-4 py-3 font-bold text-slate-900 whitespace-nowrap sm:whitespace-normal">{row.role}</td>
+                              <td className="px-4 py-3 font-extrabold text-primary-700 whitespace-nowrap sm:whitespace-normal">{row.part}</td>
+                              <td className="px-4 py-3 text-slate-700 font-medium">{row.desc}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 )}
               </div>
 
               {/* Slider Segmen Kontrol */}
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 pt-4 border-t-2 border-slate-900/15">
-                <button
-                  onClick={() => setSegmentIdx(Math.max(0, segmentIdx - 1))}
-                  disabled={segmentIdx === 0}
-                  className="neo-btn-sm px-4 py-2 rounded-xl text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-900 disabled:opacity-40 cursor-pointer"
-                >
-                  ◀ Segmen Sebelumnya
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  {unit.segments.map((_, i) => {
-                    const isCurrent = segmentIdx === i;
-                    const isVisited = visitedSegments.includes(i);
-                    return (
+              <div className="pt-4 border-t-2 border-slate-900/15 flex flex-col sm:flex-row items-center sm:justify-between gap-3">
+                {/* Mobile Dots Indicator */}
+                <div className="flex sm:hidden items-center justify-between w-full px-1">
+                  <span className="text-[11px] font-extrabold text-slate-700">
+                    Segmen {segmentIdx + 1} dari {unit.segments.length}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {unit.segments.map((_, i) => (
                       <button
                         key={i}
                         onClick={() => setSegmentIdx(i)}
-                        title={`Segmen ${i + 1}${isVisited ? ' (Sudah dibaca)' : ' (Belum dibaca)'}`}
-                        className={`h-3 rounded-full border-2 border-slate-900 transition-all cursor-pointer ${
-                          isCurrent
-                            ? 'bg-yellow-300 w-7'
-                            : isVisited
-                            ? 'bg-emerald-300 w-3 hover:bg-emerald-400'
-                            : 'bg-white w-3 hover:bg-slate-200'
+                        title={`Segmen ${i + 1}`}
+                        className={`h-2.5 rounded-full border border-slate-900 transition-all ${
+                          segmentIdx === i ? 'bg-yellow-300 w-6' : visitedSegments.includes(i) ? 'bg-emerald-300 w-2.5' : 'bg-slate-200 w-2.5'
                         }`}
-                      ></button>
-                    );
-                  })}
+                      />
+                    ))}
+                  </div>
                 </div>
 
-                {segmentIdx < unit.segments.length - 1 ? (
+                {/* Tombol Navigasi Segmen */}
+                <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2 sm:gap-2.5 w-full">
                   <button
-                    onClick={() => setSegmentIdx(segmentIdx + 1)}
-                    className="neo-btn-sm px-5 py-2 rounded-xl text-xs sm:text-sm bg-primary-600 hover:bg-primary-700 text-white cursor-pointer"
+                    onClick={() => setSegmentIdx(Math.max(0, segmentIdx - 1))}
+                    disabled={segmentIdx === 0}
+                    className="neo-btn-sm px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-900 disabled:opacity-40 cursor-pointer flex items-center justify-center text-center"
                   >
-                    Segmen Berikutnya ▶
+                    ◀ Sebelumnya
                   </button>
-                ) : (
-                  <button
-                    onClick={() => handleStepChange(3)}
-                    className="neo-btn-sm px-5 py-2 rounded-xl text-xs sm:text-sm bg-emerald-300 hover:bg-emerald-200 text-slate-900 flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Lanjut ke Eksplorasi</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                )}
+
+                  {/* Desktop Dots */}
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    {unit.segments.map((_, i) => {
+                      const isCurrent = segmentIdx === i;
+                      const isVisited = visitedSegments.includes(i);
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => setSegmentIdx(i)}
+                          title={`Segmen ${i + 1}${isVisited ? ' (Sudah dibaca)' : ' (Belum dibaca)'}`}
+                          className={`h-3 rounded-full border-2 border-slate-900 transition-all cursor-pointer ${
+                            isCurrent
+                              ? 'bg-yellow-300 w-7'
+                              : isVisited
+                              ? 'bg-emerald-300 w-3 hover:bg-emerald-400'
+                              : 'bg-white w-3 hover:bg-slate-200'
+                          }`}
+                        ></button>
+                      );
+                    })}
+                  </div>
+
+                  {segmentIdx < unit.segments.length - 1 ? (
+                    <button
+                      onClick={() => setSegmentIdx(segmentIdx + 1)}
+                      className="neo-btn-sm px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm bg-primary-600 hover:bg-primary-700 text-white cursor-pointer flex items-center justify-center text-center"
+                    >
+                      Berikutnya ▶
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => handleStepChange(3)}
+                      className="neo-btn-sm px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm bg-emerald-300 hover:bg-emerald-200 text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                    >
+                      <span>Lanjut Eksplorasi</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -639,7 +668,7 @@ export default function UnitView({ unit, state, onBackHome }) {
 
               <button
                 onClick={() => handleStepChange(4)}
-                className={`neo-btn px-6 py-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer ${
+                className={`neo-btn w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer ${
                   isStep3Done
                     ? 'bg-primary-600 hover:bg-primary-700 text-white'
                     : 'bg-slate-200 hover:bg-yellow-200 text-slate-900'
