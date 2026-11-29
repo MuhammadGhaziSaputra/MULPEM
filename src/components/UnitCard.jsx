@@ -18,9 +18,17 @@ export default function UnitCard({ unit, unitState, onOpenUnit }) {
       {/* Top Banner Status */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-3.5">
-          <span className={`px-3 py-1 rounded-lg text-[11px] font-heading font-extrabold border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] tracking-wider ${unitBadgeBg}`}>
-            UNIT {unit.id}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className={`px-3 py-1 rounded-lg text-[11px] font-heading font-extrabold border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] tracking-wider ${unitBadgeBg}`}>
+              UNIT {unit.id}
+            </span>
+            {unit.videoAnimation && (
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-100 border border-slate-900 text-slate-800">
+                <span>🎬</span>
+                <span>Animasi</span>
+              </span>
+            )}
+          </div>
 
           {isCompleted ? (
             <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-300 text-slate-900 border-2 border-slate-900 flex items-center gap-1">

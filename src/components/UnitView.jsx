@@ -12,7 +12,10 @@ import {
   BookOpen, 
   Lock, 
   AlertTriangle, 
-  X 
+  X,
+  Video,
+  ExternalLink,
+  Sparkles
 } from 'lucide-react';
 import { storage } from '../utils/storage';
 import { triggerConfetti } from '../utils/confetti';
@@ -367,6 +370,79 @@ export default function UnitView({ unit, state, onBackHome }) {
         {/* TAHAP 2: MATERI & ANIMASI */}
         {currentStep === 2 && (
           <div className="space-y-6">
+            {/* Card Video Animasi Pembelajaran Edukasi */}
+            {unit.videoAnimation && (
+              <div className="neo-card p-5 sm:p-7 bg-white">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-900/15">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-2xl bg-yellow-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0F172A] text-slate-900 flex items-center justify-center shrink-0">
+                      <Video className="w-5 h-5 text-slate-900" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-200 border border-slate-900 text-slate-900 uppercase tracking-wider">
+                          {unit.videoAnimation.badge}
+                        </span>
+                        <span className="text-xs text-slate-600 font-bold">
+                          ⏱️ {unit.videoAnimation.duration} • {unit.videoAnimation.channel}
+                        </span>
+                      </div>
+                      <h3 className="font-heading font-extrabold text-slate-900 text-base sm:text-lg mt-0.5">
+                        {unit.videoAnimation.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <a
+                    href={`https://www.youtube.com/watch?v=${unit.videoAnimation.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neo-btn-sm px-3.5 py-1.5 rounded-xl text-xs bg-white hover:bg-yellow-200 text-slate-900 flex items-center gap-1.5 shrink-0 self-end sm:self-center cursor-pointer"
+                    title="Buka video di tab YouTube baru"
+                  >
+                    <span>Buka di YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-900" />
+                  </a>
+                </div>
+
+                {/* 16:9 Responsive Video Embed */}
+                <div className="mt-4">
+                  <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0F172A] bg-slate-900">
+                    {unit.videoAnimation.localVideo ? (
+                      <video
+                        controls
+                        className="absolute inset-0 w-full h-full object-cover"
+                        poster={unit.videoAnimation.poster}
+                      >
+                        <source src={unit.videoAnimation.localVideo} type="video/mp4" />
+                        Browser kamu tidak mendukung pemutar tag video.
+                      </video>
+                    ) : (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${unit.videoAnimation.youtubeId}?rel=0&modestbranding=1&hl=id&cc_lang_pref=id&cc_load_policy=1`}
+                        title={unit.videoAnimation.title}
+                        className="absolute inset-0 w-full h-full border-0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                      ></iframe>
+                    )}
+                  </div>
+
+                  {/* Keterangan & Tips Pemahaman */}
+                  <div className="mt-3.5 p-4 rounded-xl bg-surface-page border-2 border-slate-900 text-xs text-slate-800 space-y-1.5">
+                    <p className="font-medium leading-relaxed">
+                      {unit.videoAnimation.summary}
+                    </p>
+                    <div className="text-[11px] font-bold text-primary-700 flex items-start gap-1.5 pt-1 border-t border-slate-900/10">
+                      <Sparkles className="w-3.5 h-3.5 text-primary-700 shrink-0 mt-0.5" />
+                      <span><b>Tips Pemahaman:</b> {unit.videoAnimation.tips}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Slider Segmen Materi */}
             <div className="neo-card p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-900/15">
                 <div className="flex items-center gap-3">

@@ -22,6 +22,18 @@ export const unitsData = [
       rewardPoints: 10
     },
 
+    // Video Animasi Edukasi Pilihan
+    videoAnimation: {
+      youtubeId: "FZGugFqdr60",
+      title: "Video Animasi: Arsitektur Von Neumann & Cara Kerja CPU",
+      subtitle: "Visualisasi Interaktif: ALU, Unit Kendali (CU), Register, dan RAM",
+      channel: "CrashCourse Computer Science",
+      duration: "11 Menit",
+      badge: "Animasi Edukasi Pilihan (Sub Indo)",
+      summary: "Video animasi ini memperlihatkan secara gamblang bagaimana ALU, Unit Kendali (CU), dan Memori Utama (RAM) berkolaborasi memproses data biner dalam arsitektur Von Neumann.",
+      tips: "Perhatikan bagian saat Control Unit memandu jalannya instruksi dan bagaimana data disimpan di memori utama!"
+    },
+
     // Tahap 2: Materi & Diagram
     segments: [
       {
@@ -205,6 +217,18 @@ export const unitsData = [
       rewardPoints: 10
     },
 
+    // Video Animasi Edukasi Pilihan
+    videoAnimation: {
+      youtubeId: "DKGZlaPlVLY",
+      title: "Video Animasi: Alur Kerja Komputer (Input, Process, Output & Memori)",
+      subtitle: "Visualisasi Alur Data Fisik ke Sinyal Digital Biner",
+      channel: "Code.org (How Computers Work Series)",
+      duration: "5 Menit",
+      badge: "Animasi Edukasi Resmi Code.org (Sub Indo)",
+      summary: "Animasi terpopuler yang mengupas tuntas bagaimana sentuhan keyboard atau sensor diubah menjadi bit biner, dimanipulasi oleh prosesor, dan dipancarkan kembali sebagai piksel layar atau suara.",
+      tips: "Fokus pada bagaimana data analog dari dunia nyata diubah menjadi angka 0 dan 1 sebelum diproses di CPU!"
+    },
+
     segments: [
       {
         id: 1,
@@ -344,6 +368,18 @@ export const unitsData = [
       placeholder: "Contoh: Komputer membaca tombol 5, menyimpan dulu, lalu membaca tombol +, baru menghitung...",
       feedback: "Terima kasih, tebakanmu tersimpan! Sebentar lagi kamu akan melihat sendiri bagaimana siklus Ambil, Baca, dan Jalankan berlangsung di dalam CPU.",
       rewardPoints: 10
+    },
+
+    // Video Animasi Edukasi Pilihan
+    videoAnimation: {
+      youtubeId: "zltgXvg6r3k",
+      title: "Video Animasi: Siklus Instruksi CPU (Fetch – Decode – Execute)",
+      subtitle: "Simulasi Langkah demi Langkah Eksekusi Instruksi Komputer",
+      channel: "CrashCourse Computer Science",
+      duration: "10 Menit",
+      badge: "Animasi Simulasi Langkah CPU (Sub Indo)",
+      summary: "Saksikan animasi detail bagaimana Program Counter (PC) menunjuk memori, kode di-Fetch, di-Decode oleh Unit Kendali, dan di-Execute oleh ALU secara berulang miliaran kali per detik.",
+      tips: "Amati bagaimana urutan Ambil (Fetch) -> Terjemahkan (Decode) -> Jalankan (Execute) tidak pernah tertukar!"
     },
 
     segments: [
